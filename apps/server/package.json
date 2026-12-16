@@ -1,0 +1,24 @@
+{
+  "name": "@backfire/server",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts --data ../../.data/server-dev",
+    "test": "node --import tsx --test test/*.test.ts",
+    "start": "node --import tsx src/main.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@backfire/protocol": "*",
+    "@backfire/table": "*",
+    "acme-client": "^5.4.0",
+    "fastify": "^5.12.10",
+    "mediasoup": "^3.34.1",
+    "selfsigned": "^5.5.0",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.12"
+  }
+}

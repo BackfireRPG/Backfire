@@ -1,0 +1,15 @@
+# Backfire with Docker Compose (Linux), from the workspace root:
+#   docker compose -f deploy/compose.yaml up -d --build
+# The host's first-run page is then at http://localhost:30000.
+services:
+  backfire:
+    image: backfire
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    network_mode: host
+    volumes:
+      - backfire-data:/data
+    restart: unless-stopped
+volumes:
+  backfire-data:

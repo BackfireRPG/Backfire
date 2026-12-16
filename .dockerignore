@@ -1,0 +1,8 @@
+# What Docker may see of the workspace. Never anyone's data, PDFs or card images.
+**/node_modules
+.data
+dist
+release
+**/*.pdf
+apps/web/dist
+*.log

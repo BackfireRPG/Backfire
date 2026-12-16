@@ -1,0 +1,100 @@
+/* Immersive After Hours: the board track at 2 a.m. A dark ink-blue ground, cream cards, motel
+   neon (pink and amber, with cyan and mint for card kinds), hard offset shadows and skewed
+   buttons. Bungee for the sign-like lettering, Oswald for text, JetBrains Mono for small labels.
+   Fonts are bundled, so pages make no requests to other sites.
+
+   Colours by role: --ground is the page; --paper the light surfaces (cards, panels); --ink the
+   text and lines on them (the same as the ground, so a line drawn in ink disappears against the
+   ground and things sitting on the ground are outlined in --paper instead); --deep the shadows
+   on the ground and the black Outcome; --panel the dark tiles. */
+
+@import '@fontsource/bungee/400.css';
+@import '@fontsource/oswald/400.css';
+@import '@fontsource/oswald/500.css';
+@import '@fontsource/oswald/700.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+:root {
+  --ground: #14112b;
+  --ink: #14112b;
+  --deep: #07060f;
+  --panel: #1e1a3d;
+  --dim: #2a2550;
+  --paper: #f4eedc;
+  --field: #fffdf7;
+  --cream: #ffe3a8;
+  --pink: #ff3ea5;
+  --amber: #ffb547;
+  --cyan: #4de3ff;
+  --mint: #9bf27c;
+  --cobalt: #2f3fd6;
+  --muted: #a9a3c9;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --sign: Bungee, Oswald, 'Arial Narrow', sans-serif;
+
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+html { scrollbar-color: #4a4380 var(--ground); }
+body { background: var(--ground); color: var(--paper); font-family: Oswald, 'Arial Narrow', sans-serif; font-size: 17px; line-height: 1.35; }
+a { color: var(--paper); }
+a:hover { color: var(--amber); }
+button, input, select, textarea { font: inherit; }
+h1, h2, h3 { margin: 0; font-weight: 700; text-transform: uppercase; line-height: 1; }
+h1 { font-family: var(--sign); font-weight: 400; letter-spacing: 0.01em; text-shadow: 3px 3px 0 var(--pink); }
+p { margin: 0; }
+
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 22px 32px 20px; }
+/* The logo is a neon sign: a pink tube, a gap, and a second tube. */
+.logo { display: inline-block; white-space: nowrap; color: var(--pink); border: 3px solid var(--pink); box-shadow: 0 0 0 4px var(--ground), 0 0 0 7px var(--pink); padding: 8px 14px 6px; text-decoration: none; }
+.logo:hover { color: var(--pink); }
+.logo > span { display: inline-block; font-family: var(--sign); font-size: 24px; line-height: 1; letter-spacing: 0.02em; }
+
+.page { max-width: 1180px; margin: 0 auto; padding: 8px 32px 64px; }
+
+.card { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--deep); }
+.card a { color: var(--cobalt); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; transform: skewX(-8deg); background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--deep); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn > span { display: inline-block; transform: skewX(8deg); font-weight: 700; font-size: 18px; letter-spacing: 0.04em; text-transform: uppercase; }
+.btn:hover { background: var(--cream); color: var(--ink); }
+.btn:active { transform: skewX(-8deg) translate(3px, 3px); box-shadow: 2px 2px 0 var(--deep); }
+.btn.primary { background: var(--amber); box-shadow: 5px 5px 0 var(--pink); }
+.btn.primary:hover { background: #ffc56e; }
+.btn.blue { background: var(--cyan); color: var(--ink); }
+.btn.blue:hover { background: #8aedff; color: var(--ink); }
+.btn.ghost { background: transparent; color: var(--paper); border-color: var(--paper); }
+.btn.ghost:hover { background: rgb(244 238 220 / 0.12); color: var(--paper); }
+.btn.small { height: 36px; padding: 0 12px; box-shadow: 3px 3px 0 var(--deep); }
+.btn.small.primary { box-shadow: 3px 3px 0 var(--pink); }
+.btn.small > span { font-size: 14px; }
+.btn:disabled { opacity: 0.55; cursor: default; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+.field input, .field select, .field textarea { height: 46px; border: 3px solid var(--ink); padding: 0 12px; background: var(--field); color: var(--ink); font-size: 18px; min-width: 0; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--pink); outline-offset: 2px; }
+.field small { font-size: 14px; opacity: 0.85; }
+
+.chip { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); white-space: nowrap; }
+.chip.ok { background: var(--mint); }
+.chip.wait { background: var(--amber); }
+.chip.bad { background: var(--pink); }
+.chip.off { background: #cfc9dd; }
+
+.error { background: var(--pink); color: var(--ink); border: 3px solid var(--ink); padding: 10px 14px; font-size: 16px; }
+.note { font-size: 15px; line-height: 1.45; }
+
+.banner { position: fixed; left: 50%; top: 16px; transform: translateX(-50%) skewX(-8deg); z-index: 20; background: var(--amber); color: var(--ink); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--pink); padding: 8px 18px; }
+.banner > span { display: inline-block; transform: skewX(8deg); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.banner.bad { background: var(--pink); box-shadow: 5px 5px 0 var(--amber); }
+
+/* Light through venetian blinds, behind the board and the host page. */
+.decor { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.blinds { position: absolute; pointer-events: none; background: repeating-linear-gradient(180deg, rgb(255 181 71 / 0.13) 0 18px, transparent 18px 36px); }
+.blinds.cool { background: repeating-linear-gradient(180deg, rgb(77 227 255 / 0.08) 0 14px, transparent 14px 30px); }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

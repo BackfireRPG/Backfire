@@ -1,0 +1,34 @@
+{
+  "name": "backfire",
+  "version": "0.5.0",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "npm run build && node --import tsx apps/server/src/main.ts",
+    "dev:server": "npm run dev -w @backfire/server",
+    "dev:web": "npm run dev -w @backfire/web",
+    "build": "npm run build -w @backfire/web",
+    "test": "npm test -w @backfire/table && npm test -w @backfire/web && npm test -w @backfire/server",
+    "check": "tsc -p .",
+    "release": "tsx scripts/release.ts",
+    "docker": "docker build -f deploy/Dockerfile -t backfire ."
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
