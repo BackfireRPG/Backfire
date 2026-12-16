@@ -2,21 +2,20 @@
 
 A self-hosted virtual table for Fiasco (card edition). One computer runs the server and everyone else joins from a browser with an invite link.
 
-Backfire lays out the cards and keeps track of them. It doesn't enforce the rules: the host decides, as at a real table.
-
 ![The table in Act One: four players with Relationships, Needs, an Object and a Location between them](docs/screenshots/table.png)
 
-No Fiasco content comes with Backfire. Import the print-and-play PDFs you own, or type in your own playsets. The cards in these screenshots are made up for the demo.
+No Fiasco content comes with Backfire. Import the print-and-play PDFs you own, or type in your own playsets.
 
 ## Features
 
-- One invite link per table. Each player types a name and picks a seat, and two players can share a computer.
-- The host deals playset cards and players place Relationships, Needs, Objects and Locations between each other.
-- The host marks whose scene it is and hands out Outcomes, which stay face down until the Tilt.
-- At the Tilt and the Aftermath, Backfire adds up each player's total, finds the highest positive and negative, and suggests the matching Aftermath cards.
-- Cameras with video only, no sound. Each camera shows the player's name, with their character's name underneath.
-- Anyone can call Let's Not. It stays on every screen until the host clears it.
-- The host can undo the last action or go back to the start of the scene.
+- PDF import for print-and-play playsets and Engine decks. It runs in the browser, finds the cards, reads their text and cuts out their pictures, then shows a review screen for fixing mistakes. Imported cards are stored only in the server's data folder.
+- A creator for typing in your own playsets and Engine decks, with cards grouped by category. You can paste a whole list at once.
+- The whole game on one table: dealing, Relationships and details on the tiles between players, scenes in turn order, Outcomes from the pool, the Tilt and the Aftermath.
+- Hidden hands. Each player sees only their own cards, and Outcomes stay face down until they're turned up.
+- Totals, the highest positive and negative, and the matching Aftermath cards, worked out at the Tilt and the Aftermath.
+- Cameras routed through the host's computer, with a low-bandwidth mode. Each camera shows the player's name and their character's name.
+- Let's Not, and undo for the last action or back to the start of the scene.
+- HTTPS with a free DuckDNS address and a Let's Encrypt certificate, your own certificate, or a self-signed one.
 
 | | |
 |---|---|
@@ -27,19 +26,17 @@ No Fiasco content comes with Backfire. Import the print-and-play PDFs you own, o
 
 <p align="center"><img src="docs/screenshots/join-phone.png" width="260" alt="Joining a table on a phone: type a name and pick a free seat"><br>Joining from a phone</p>
 
-## Cards
-
-The importer takes a print-and-play playset or Engine deck PDF. It runs in your browser, finds the cards, reads their text and cuts out their pictures, then shows a review screen where you fix what it got wrong. Imported cards are stored only in the server's data folder.
-
-The creator is for typing cards in by hand: Relationships, Needs, Objects and Locations grouped by category for a playset, or Outcomes, Aftermath and Let's Not cards for an Engine deck. You can paste a whole list at once.
-
 ## Running it
 
 The server needs one computer that stays on while you play. Players only need a browser.
 
 ### The program
 
-Download `backfire-<version>-linux-x64` from the Releases page and run it:
+The Releases page has a single-file program for Windows and Linux (x64), with Node.js inside. It unpacks what it needs into a cache folder on first start.
+
+On Windows, run `backfire-0.5.0-windows-x64.exe`. It opens a console window with the address and the setup code. The program isn't signed, so SmartScreen may warn about it (More info, then Run anyway), and Windows Firewall asks whether to let it accept connections: allow it, or players can't join. Cameras need the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe), which many computers already have; Backfire says so when it starts if it's missing.
+
+On Linux (glibc 2.34 or newer, so Ubuntu 22.04, Debian 12 or later):
 
 ```bash
 chmod +x backfire-0.5.0-linux-x64
@@ -49,7 +46,7 @@ chmod +x backfire-0.5.0-linux-x64
 ./backfire-0.5.0-linux-x64
 ```
 
-It's a single file with Node.js inside, and it unpacks what it needs into `~/.cache/Backfire` on first start. On other systems, use Docker or run it from source.
+The `.zip` and `.tar.gz` downloads hold the same server as a folder to run with Node.js 22.18 or newer (`node main.js`). On macOS, use Docker or run it from source.
 
 ### From source
 
@@ -114,7 +111,7 @@ The first runs the server with its data in `.data/server-dev`. The second serves
 | `npm test` | Tests for the table logic, the web app's helpers and the server. |
 | `npm run check` | Type-checks everything. |
 | `npm run build` | Builds the web app into `apps/web/dist`. |
-| `npm run release` | Builds `dist/backfire/` (run with Node), its `.tar.gz`, and the single-file program (Linux). |
+| `npm run release` | Builds `dist/backfire/` (run with Node), plus an archive and a single-file program each for Linux and Windows. Runs on Linux x64. |
 | `npm run docker` | Builds the Docker image. |
 
 The PDF importer's test needs real PDFs, which can't be in the repository, so it runs only on the ones you list: `BACKFIRE_TEST_PDFS=/path/to/playset.pdf:/path/to/engine-deck.pdf npm test -w @backfire/pdf-import`.

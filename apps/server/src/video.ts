@@ -91,7 +91,10 @@ export class Video {
       const msg = (e as Error).message;
       this.off = /in use|EADDRINUSE/i.test(msg)
         ? `UDP port ${port} is in use by another program, so cameras are off.`
-        : `Cameras are off: the video router didn’t start (${msg}).`;
+        : // Windows' code for a missing DLL: the worker needs Microsoft's C++ runtime.
+          /code:3221225781\b/.test(msg)
+          ? 'Cameras are off: install the Microsoft Visual C++ Redistributable (x64) from https://aka.ms/vs/17/release/vc_redist.x64.exe, then restart Backfire.'
+          : `Cameras are off: the video router didn’t start (${msg}).`;
       this.log(this.off);
       this.worker?.close();
       this.worker = undefined;
